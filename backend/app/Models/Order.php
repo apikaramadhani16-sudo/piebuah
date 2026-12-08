@@ -16,10 +16,11 @@ class Order extends Model
         'delivery_method',
         'delivery_address',
         'payment_method',
-        'notes',
         'status',
         'total_amount',
     ];
+
+    protected $hidden = ['notes'];
 
     protected function casts(): array
     {

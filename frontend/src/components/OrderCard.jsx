@@ -4,14 +4,13 @@ import { formatDate, formatRupiah, statusLabels } from '../lib/format'
 const adminPhone = (import.meta.env.VITE_ADMIN_WHATSAPP || '6288989815771').replace(/\D/g, '')
 
 export default function OrderCard({ order }) {
-  const message = `Halo, saya ingin menanyakan pesanan ${order.public_code} atas nama ${order.customer_name}.`
+  const message = `Halo, saya ingin menanyakan pesanan atas nama ${order.customer_name}.`
 
   return (
     <article className="rounded-2xl border border-cocoa/10 bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">ID pesanan #{order.id}</p>
-          <h3 className="mt-1 break-all font-bold text-cocoa">{order.public_code.slice(0, 8).toUpperCase()}</h3>
+          <h3 className="mt-1 font-bold text-cocoa">Pesanan Anda</h3>
         </div>
         <span className={`status-pill status-${order.status}`}>{statusLabels[order.status] || order.status}</span>
       </div>

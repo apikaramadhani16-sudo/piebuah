@@ -34,7 +34,6 @@ class OrderController extends Controller
                 'delivery_method' => $data['delivery_method'],
                 'delivery_address' => $deliveryAddress,
                 'payment_method' => $data['payment_method'],
-                'notes' => $data['notes'] ?? null,
                 'status' => 'pending',
                 'total_amount' => $total,
             ]);

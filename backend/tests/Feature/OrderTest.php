@@ -28,6 +28,7 @@ class OrderTest extends TestCase
             'delivery_method' => 'delivery',
             'delivery_address' => 'Jl. Mawar No. 5, Malang',
             'payment_method' => 'bca_transfer',
+            'notes' => 'Catatan lama tidak boleh disimpan',
             'price' => 1,
             'total_amount' => 1,
         ]);
@@ -40,12 +41,14 @@ class OrderTest extends TestCase
             ->assertJsonPath('order.customer_name', $customer->name)
             ->assertJsonPath('order.delivery_method', 'delivery')
             ->assertJsonPath('order.delivery_address', 'Jl. Mawar No. 5, Malang')
-            ->assertJsonPath('order.payment_method', 'bca_transfer');
+            ->assertJsonPath('order.payment_method', 'bca_transfer')
+            ->assertJsonMissingPath('order.notes');
         $this->assertDatabaseHas('orders', [
             'total_amount' => 9000,
             'delivery_method' => 'delivery',
             'delivery_address' => 'Jl. Mawar No. 5, Malang',
             'payment_method' => 'bca_transfer',
+            'notes' => null,
         ]);
     }
 

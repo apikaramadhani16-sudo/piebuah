@@ -20,7 +20,6 @@ class StoreOrderRequest extends FormRequest
             'delivery_method' => ['required', 'in:pickup,delivery'],
             'delivery_address' => ['required_if:delivery_method,delivery', 'nullable', 'string', 'max:1000'],
             'payment_method' => ['required', 'in:cash,bca_transfer'],
-            'notes' => ['nullable', 'string', 'max:1000'],
         ];
     }
 }

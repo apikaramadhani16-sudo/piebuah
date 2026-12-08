@@ -16,7 +16,6 @@ class AdminController extends Controller
         return response()->json([
             'revenue' => (clone $orders)->sum('total_amount'),
             'pies_sold' => (clone $orders)->join('order_items', 'orders.id', '=', 'order_items.order_id')->sum('order_items.quantity'),
-            'recent_orders' => Order::with('user:id,name,email,phone', 'items.product', 'items.toppings')->latest()->limit(8)->get(),
         ]);
     }
 

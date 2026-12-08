@@ -27,6 +27,9 @@ class AuthTest extends TestCase
             'public_code' => 'historical-order',
             'customer_name' => 'Pelanggan',
             'customer_phone' => '08123456789',
+            'delivery_method' => 'delivery',
+            'delivery_address' => 'Jl. Mawar No. 5, Malang',
+            'payment_method' => 'cash',
             'status' => 'completed',
             'total_amount' => 9000,
             'created_at' => $oldDate,
@@ -50,6 +53,14 @@ class AuthTest extends TestCase
             ->assertJsonPath('revenue', 9000)
             ->assertJsonPath('pies_sold', 3)
             ->assertJsonMissingPath('period');
+
+        $this->withToken($login->json('token'))
+            ->getJson('/api/admin/orders')
+            ->assertOk()
+            ->assertJsonPath('orders.data.0.customer_name', 'Pelanggan')
+            ->assertJsonPath('orders.data.0.items.0.product.name', 'Pie Buah')
+            ->assertJsonPath('orders.data.0.delivery_address', 'Jl. Mawar No. 5, Malang')
+            ->assertJsonPath('orders.data.0.payment_method', 'cash');
     }
 
     public function test_customer_cannot_access_admin_routes(): void
